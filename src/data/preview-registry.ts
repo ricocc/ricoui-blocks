@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 
 export const previewRegistry = {
+  'celebrate-button': lazy(() => import('../components/previews/celebrate-button-preview')),
   'github-repo': lazy(() => import('../components/previews/github-repo-preview')),
   'bell-button': lazy(() => import('../components/previews/bell-button-preview')),
   button: lazy(() => import('../components/previews/button-preview')),
@@ -22,3 +23,4 @@ export const previewRegistry = {
 export function getPreviewBySlug(slug: string) {
   return previewRegistry[slug as keyof typeof previewRegistry]
 }
+

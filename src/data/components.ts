@@ -56,6 +56,7 @@ const preloaderCommonProps: ComponentProp[] = [
 ]
 
 export const components: ComponentMeta[] = [
+  { slug: 'celebrate-button', name: 'Celebrate Button', publishedAt: '2026-12-11', category: 'dither-pop', dependencies: [], registryFile: 'registry/celebrate-button.tsx', source: { type: 'original' }, description: 'Press to celebrate with a burst of colorful, halftone-styled confetti.', interactionType: 'Press or use Enter and Space to celebrate. Reduced motion disables particles. Prevent the click to cancel the burst.', props: [{name:'mode',type:'local | corners | center',defaultValue:'local',description:'Burst above the trigger, from four boundary corners, or at boundary center. Use useCelebrateBurst for your own trigger.'},{name:'particleCount',type:'number',defaultValue:'corners: 112; otherwise: 48',description:'Total particle count, capped at 160.'},{name:'palette',type:'dither | party | mono',defaultValue:'dither',description:'Particle colors.'},{name:'animated',type:'boolean',defaultValue:'true',description:'Enable decorative animation.'}], usage: '<CelebrateButton>Celebrate</CelebrateButton>' },
   {
     slug: 'github-repo', name: 'GitHub Repo', publishedAt: '2026-11-11', category: 'dither-pop',
     dependencies: [], registryFile: 'registry/github-repo.tsx', source: { type: 'original' },
@@ -391,3 +392,5 @@ export function getComponentBySlug(slug: string) {
 export function getCategoryLabel(category: ComponentCategory) {
   return componentCategories.find((item) => item.slug === category)?.label ?? category
 }
+
+

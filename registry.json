@@ -4,6 +4,20 @@
   "homepage": "https://blocks.ricoui.com",
   "items": [
     {
+      "name": "celebrate-button",
+      "type": "registry:ui",
+      "title": "Celebrate Button",
+      "description": "Tactile Dither Pop celebration button with SVG confetti.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/celebrate-button.tsx",
+          "target": "@ui/celebrate-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "github-repo",
       "type": "registry:ui",
       "title": "GitHub Repo",

@@ -1,3 +1,4 @@
+import celebrateButtonSource from '../../registry/celebrate-button.tsx?raw'
 import githubRepoSource from '../../registry/github-repo.tsx?raw'
 import bellButtonSource from '../../registry/bell-button.tsx?raw'
 import buttonSource from '../../registry/button.tsx?raw'
@@ -17,6 +18,7 @@ import socialCardSource from '../../registry/social-card.tsx?raw'
 import socialCardHtml from '../../registry/social-card.html?raw'
 
 const sourceCode: Record<string, string> = {
+  'celebrate-button': celebrateButtonSource,
   'github-repo': githubRepoSource,
   'bell-button': bellButtonSource,
   button: buttonSource,
@@ -44,3 +46,4 @@ const htmlSourceCode: Record<string, string> = {
 }
 
 export function getHtmlSourceCode(slug: string) { return htmlSourceCode[slug] }
+
