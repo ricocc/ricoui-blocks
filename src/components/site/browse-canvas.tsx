@@ -95,12 +95,12 @@ export function BrowseCanvas({ components, paused }: { components: ComponentMeta
     const columns = Math.ceil((size.width + cardWidth) / columnStep)
     const rowStride = components.length % columns === 0 ? columns + 1 : columns
     const origin = size.width < 600 ? 24 : (size.width - cardWidth) / 2
-    const minCol = Math.floor((-position.x - origin - cardWidth - 200) / columnStep)
-    const maxCol = Math.ceil((size.width - position.x - origin + 200) / columnStep)
+    const minCol = Math.ceil((-position.x - origin - cardWidth - 200) / columnStep)
+    const maxCol = Math.floor((size.width - position.x - origin + 200) / columnStep)
     for (let col = minCol; col <= maxCol; col++) {
       const offset = [24, -24, 40, -8][modulo(col, 4)]
-      const minRow = Math.floor((-position.y - offset - cardHeight - 200) / rowStep)
-      const maxRow = Math.ceil((size.height - position.y - offset + 200) / rowStep)
+      const minRow = Math.ceil((-position.y - offset - cardHeight - 200) / rowStep)
+      const maxRow = Math.floor((size.height - position.y - offset + 200) / rowStep)
       for (let row = minRow; row <= maxRow; row++) {
         const component = components[modulo(row * rowStride + col, components.length)]
         result.push({ key: `${col}:${row}:${component.slug}`, left: origin + col * columnStep, top: row * rowStep + offset, component })
@@ -143,7 +143,10 @@ export function BrowseCanvas({ components, paused }: { components: ComponentMeta
     if (!suppressClick.current) return
     event.preventDefault(); event.stopPropagation(); suppressClick.current = false
   }
-  return <div ref={viewport} className="browse-canvas" data-dragging={dragging} data-coasting={coasting} tabIndex={0} aria-label="Component canvas. Drag, scroll, or use arrow keys to explore." onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={event => finish(event)} onPointerCancel={event => finish(event, true)} onLostPointerCapture={event => finish(event, true)} onClickCapture={onClickCapture} onDragStart={event => event.preventDefault()} onKeyDown={event => {
+  return <div ref={viewport} className="browse-canvas" data-dragging={dragging} data-coasting={coasting} tabIndex={0} aria-label="Component canvas. Drag, scroll, or use arrow keys to explore." onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={event => finish(event)} onPointerCancel={event => finish(event, true)} onLostPointerCapture={event => {
+    // Touch capture transfers from a card to the viewport when dragging starts.
+    if (event.target === event.currentTarget) finish(event, true)
+  }} onClickCapture={onClickCapture} onDragStart={event => event.preventDefault()} onKeyDown={event => {
     if (event.target !== event.currentTarget) return
     const directions: Record<string, [number, number]> = { ArrowLeft: [100, 0], ArrowRight: [-100, 0], ArrowUp: [0, 100], ArrowDown: [0, -100] }
     const delta = directions[event.key]

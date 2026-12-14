@@ -1,7 +1,8 @@
+import { Star } from 'lucide-react'
+import { Icon } from './icon'
 import { useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { site } from '../../lib/site'
-import { Icon } from './icon'
 
 const repository = new URL(site.github).pathname.replace(/^\//, '')
 
@@ -28,7 +29,8 @@ export function GitHubStars() {
   }, [path])
 
   return <a className="github-stars" href={site.github} target="_blank" rel="noreferrer" aria-label={stars === null ? 'View RicoUI on GitHub' : `View RicoUI on GitHub, ${stars.toLocaleString('en')} stars`} title={stars === null ? 'GitHub' : `${stars.toLocaleString('en')} GitHub stars`}>
-    <Icon name="github" size={20} />
+    <Icon name="github" size={20} className="github-brand-symbol" />
+    <Star size={16} className="github-star-symbol" fill="currentColor" aria-hidden="true" />
     {stars !== null && <span className="github-stars-count">{stars.toLocaleString('en')}</span>}
   </a>
 }

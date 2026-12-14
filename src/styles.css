@@ -1076,3 +1076,31 @@ html[data-theme="dark"] .component-detail-shell .detail-preview[data-component="
 .collection-filters .filter-tabs { gap: 0; }
 .collection-filters .filter-tabs button { padding-inline: 6px; font-size: 13px; }
 .filter-tabs .filter-count { opacity: .65; font-size: .85em; margin-left: 0; }
+
+.mobile-nav-toggle.icon-button { display: none; }
+@media (max-width: 760px) {
+  .site-header .header-inner { display: flex; position: relative; flex-wrap: nowrap; align-items: center; height: 50px; min-height: 50px; padding-block: 0; gap: 4px; }
+  .site-header .header-social { margin-left: auto; order: 1; }
+  .site-header .mobile-nav-toggle { display: inline-flex; order: 2; }
+  .site-header .header-nav { display: none; position: absolute; top: calc(100% + 6px); inset-inline: 0; width: auto; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 22px #10194016; }
+  .site-header[data-menu-open=true] .header-nav { display: grid; gap: 0; justify-content: stretch; }
+  .site-header .header-nav a { display: block; padding: 12px 14px; font-size: 14px; }
+  .site-header .header-nav .nav-active { background: var(--surface-subtle); border-radius: 7px; color: var(--brand); }
+  .site-header .header-nav a::after { display: none; }
+}
+
+.github-stars .github-star-symbol { display: none; color: #edae19; }
+.mobile-link-icon, .mobile-nav-tools { display: none; }
+@media (max-width: 760px) {
+  .github-stars .github-brand-symbol { display: none; }
+  .github-stars .github-star-symbol { display: block; }
+  .site-header .header-social .header-x-link { display: inline-flex; min-width: 44px; min-height: 44px; }
+  .site-header .header-social > button { display: none; }
+  .site-header .mobile-nav-toggle, .site-header .github-stars { min-width: 44px; min-height: 32px; }
+  .site-header .header-nav { max-height: calc(100dvh - 90px); overflow-y: auto; }
+  .site-header .header-nav a, .mobile-nav-tools :is(.search-trigger,.theme-toggle) { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 8px 14px; }
+  .mobile-link-icon { display: block; }
+  .mobile-nav-tools { display: grid; border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; }
+  .mobile-nav-tools :is(.search-trigger,.theme-toggle) { width: 100%; font: inherit; font-size: 14px; color: var(--foreground); background: transparent; border: 0; }
+  .mobile-nav-tools kbd { display: none; }
+}
